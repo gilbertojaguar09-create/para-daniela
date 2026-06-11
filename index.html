@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, Flaquita ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --rose:     #F2D4D7;
+      --rose-d:   #E8B4BB;
+      --cream:    #FDF6EC;
+      --lavender: #EDE8F5;
+      --beige:    #F5EFE6;
+      --gold:     #C9956A;
+      --gold-l:   #E8C89A;
+      --text:     #4A3F38;
+      --text-m:   #7A6B62;
+      --text-l:   #A89A90;
+      --white:    #FFFDF9;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── FLOATING PETALS CANVAS ─── */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ─── SECTION WRAPPERS ─── */
+    .section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── SHARED TYPOGRAPHY ─── */
+    .eyebrow {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .display-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      color: var(--text-m);
+      line-height: 1.8;
+    }
+
+    .gold-rule {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.6rem auto;
+    }
+
+    /* ─── FADE-IN OBSERVER ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      background: linear-gradient(135deg, #FDF6EC 0%, #F8EEF2 50%, #EDE8F5 100%);
+      overflow: hidden;
+    }
+
+    .hero-text-col {
+      padding: 6rem 4rem 6rem 7vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,149,106,0.12);
+      border: 1px solid rgba(201,149,106,0.3);
+      border-radius: 40px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.05;
+      opacity: 0;
+      animation: fadeUp 1.1s ease forwards 0.7s;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-quote {
+      margin-top: 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: var(--text-m);
+      line-height: 1.9;
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp 1.1s ease forwards 1s;
+    }
+
+    .hero-counter {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1.1s ease forwards 1.3s;
+    }
+
+    .counter-item {
+      text-align: center;
+    }
+
+    .counter-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .counter-lbl {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-l);
+    }
+
+    .hero-btn {
+      display: inline-block;
+      margin-top: 2.8rem;
+      padding: 0.9rem 2.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: background 0.35s ease, color 0.35s ease;
+      opacity: 0;
+      animation: fadeUp 1.1s ease forwards 1.6s;
+    }
+
+    .hero-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .hero-img-col {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-img-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      animation: heroScale 20s ease-in-out infinite alternate;
+      opacity: 0;
+      animation: heroFade 1.5s ease forwards 0.3s, heroScale 20s ease-in-out 1.5s infinite alternate;
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 25%, transparent 80%, rgba(237,232,245,0.3) 100%);
+    }
+
+    .hero-decoration {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      width: 120px;
+      height: 120px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 2s;
+    }
+
+    /* ─────────────────────────────────────────
+       LETTER
+    ───────────────────────────────────────── */
+    #letter {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--beige) 100%);
+    }
+
+    .letter-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .letter-card {
+      background: var(--white);
+      border: 1px solid rgba(201,149,106,0.18);
+      border-radius: 2px;
+      padding: 4rem 4.5rem;
+      position: relative;
+      box-shadow:
+        0 2px 8px rgba(74,63,56,0.04),
+        0 12px 40px rgba(74,63,56,0.06),
+        0 1px 0 rgba(201,149,106,0.15) inset;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,149,106,0.2), transparent);
+    }
+
+    .letter-card::after {
+      content: '"';
+      position: absolute;
+      top: -1.5rem;
+      left: 4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 9rem;
+      color: rgba(201,149,106,0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .letter-salutation {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 2.1;
+      color: var(--text);
+    }
+
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-sig {
+      margin-top: 3rem;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* ─────────────────────────────────────────
+       GALLERY — SCRAPBOOK
+    ───────────────────────────────────────── */
+    #gallery {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--beige) 0%, #F9F0F3 100%);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .scrapbook {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem 2rem;
+      align-items: start;
+    }
+
+    .polaroid {
+      background: var(--white);
+      padding: 1rem 1rem 2.8rem;
+      box-shadow:
+        0 4px 16px rgba(74,63,56,0.08),
+        0 1px 3px rgba(74,63,56,0.06);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .polaroid:hover {
+      box-shadow: 0 12px 36px rgba(74,63,56,0.14);
+      z-index: 10;
+    }
+
+    .polaroid:nth-child(odd)  { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(3n)   { transform: rotate(-0.7deg); }
+    .polaroid:nth-child(odd):hover  { transform: rotate(-1.5deg) scale(1.04); }
+    .polaroid:nth-child(even):hover { transform: rotate(1.2deg) scale(1.04); }
+    .polaroid:nth-child(3n):hover   { transform: rotate(-0.7deg) scale(1.04); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--text-m);
+      padding: 0 0.5rem;
+    }
+
+    .polaroid.tall img { aspect-ratio: 3/4; }
+    .polaroid.wide { grid-column: span 2; }
+    .polaroid.wide img { aspect-ratio: 16/9; }
+
+    .scrapbook-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .scrapbook-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .tape {
+      position: absolute;
+      width: 60px;
+      height: 22px;
+      background: rgba(232,200,154,0.45);
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    /* ─────────────────────────────────────────
+       VIDEO
+    ───────────────────────────────────────── */
+    #video-section {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, #F9F0F3 0%, var(--beige) 100%);
+      text-align: center;
+    }
+
+    .video-inner { max-width: 860px; margin: 0 auto; }
+    .video-header { margin-bottom: 3.5rem; }
+
+    .video-wrap {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(74,63,56,0.15);
+    }
+
+    .video-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 70vh;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .video-caption {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-m);
+      line-height: 1.8;
+    }
+
+    /* ─────────────────────────────────────────
+       GIFTS
+    ───────────────────────────────────────── */
+    #gifts {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, #F9F0F3 0%, var(--lavender) 100%);
+    }
+
+    .gifts-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gifts-header { text-align: center; margin-bottom: 5rem; }
+
+    .gifts-mosaic {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+
+    .gift-block {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .gift-block:nth-child(1) { grid-column: 1 / 5; grid-row: 1; }
+    .gift-block:nth-child(2) { grid-column: 5 / 9; grid-row: 1; }
+    .gift-block:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+    .gift-block:nth-child(4) { grid-column: 1 / 7; grid-row: 2; }
+    .gift-block:nth-child(5) { grid-column: 7 / 13; grid-row: 2; }
+
+    .gift-block img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      min-height: 280px;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gift-block:hover img { transform: scale(1.06); }
+
+    .gift-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(74,63,56,0.65) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gift-block:hover .gift-overlay { opacity: 1; }
+
+    .gift-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    /* placeholder when photo missing */
+    .gift-ph {
+      background: rgba(201,149,106,0.1);
+      border: 1px dashed rgba(201,149,106,0.3);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-ph span {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(201,149,106,0.4);
+    }
+
+    .gifts-msg {
+      text-align: center;
+      margin-top: 4.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--text-m);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.9;
+    }
+
+    /* ─────────────────────────────────────────
+       TIMELINE
+    ───────────────────────────────────────── */
+    #timeline {
+      padding: 8rem 2rem;
+      background: var(--white);
+    }
+
+    .tl-header { text-align: center; margin-bottom: 5rem; }
+
+    .tl-track {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .tl-track::before {
+      content: '';
+      position: absolute;
+      left: 0.85rem;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--rose-d), var(--rose-d), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -2.2rem;
+      top: 0.35rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rose-d);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--rose-d);
+    }
+
+    .tl-date {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--text-m);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────
+       FINAL MESSAGE
+    ───────────────────────────────────────── */
+    #final {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem;
+      background: linear-gradient(135deg, #F9EFF5 0%, #EDE8F5 50%, #F5EFE6 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hearts-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .final-inner { position: relative; z-index: 2; max-width: 680px; }
+
+    .final-icon {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      display: block;
+      animation: heartbeat 2.5s ease-in-out infinite;
+      color: var(--rose-d);
+    }
+
+    .final-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .final-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-m);
+      line-height: 2;
+      margin-bottom: 3rem;
+    }
+
+    .final-dates {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .final-date-item {
+      text-align: center;
+    }
+
+    .final-date-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .final-date-lbl {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-l);
+      margin-top: 0.4rem;
+    }
+
+    .final-sig {
+      margin-top: 4rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: scale(1.04); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes heroScale {
+      from { transform: scale(1); }
+      to   { transform: scale(1.07); }
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.18); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hero-text-col {
+        padding: 5rem 2rem 3rem;
+        order: 2;
+      }
+      .hero-img-col {
+        height: 60vw;
+        min-height: 300px;
+        order: 1;
+      }
+      .letter-card {
+        padding: 2.5rem 1.8rem;
+      }
+      .scrapbook {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .polaroid.wide { grid-column: span 2; }
+      .gifts-mosaic {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gift-block:nth-child(1),
+      .gift-block:nth-child(2),
+      .gift-block:nth-child(3),
+      .gift-block:nth-child(4),
+      .gift-block:nth-child(5) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .scrapbook { grid-template-columns: 1fr; }
+      .polaroid.wide { grid-column: span 1; }
+      .hero-counter { gap: 1.5rem; }
+      .gifts-mosaic { grid-template-columns: 1fr; }
+      .final-dates { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<canvas id="petals-canvas"></canvas>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero" class="section">
+  <div class="hero-text-col">
+    <span class="hero-tag">♡ &nbsp; 3 de julio · un año</span>
+
+    <h1 class="hero-title">
+      Para ti,<br>
+      <span>Flaquita.</span>
+    </h1>
+
+    <p class="hero-quote">
+      Hay personas que llegan a tu vida y la cambian para siempre.<br>
+      Tú eres una de ellas.
+    </p>
+
+    <div class="hero-counter">
+      <div class="counter-item">
+        <span class="counter-num" id="days-num">—</span>
+        <span class="counter-lbl">días juntos</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num">1</span>
+        <span class="counter-lbl">año de historia</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num">∞</span>
+        <span class="counter-lbl">amor que siento</span>
+      </div>
+    </div>
+
+    <a href="#letter" class="hero-btn">Recorrer nuestra historia</a>
+  </div>
+
+  <div class="hero-img-col">
+    <img src="fotos/foto2.jpeg" alt="Nosotros">
+    <div class="hero-img-overlay"></div>
+
+    <!-- Decorative SVG -->
+    <svg class="hero-decoration" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="55" stroke="rgba(201,149,106,0.25)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="42" stroke="rgba(201,149,106,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+            font-family="Playfair Display, serif" font-style="italic"
+            font-size="13" fill="rgba(201,149,106,0.7)">3 jul</text>
+      <text x="50%" y="64%" dominant-baseline="middle" text-anchor="middle"
+            font-family="DM Sans, sans-serif" font-size="9" fill="rgba(201,149,106,0.5)">2025</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LETTER
+════════════════════════════════════════ -->
+<section id="letter" class="section">
+  <div class="letter-inner">
+    <div class="letter-header reveal">
+      <span class="eyebrow">Una carta para ti</span>
+      <h2 class="display-title">Con todo mi corazón</h2>
+      <span class="gold-rule"></span>
+    </div>
+
+    <div class="letter-card reveal">
+      <p class="letter-salutation">Mi amor,</p>
+      <div class="letter-body">
+        <p>Hoy quiero agradecerte por este hermoso año que hemos compartido juntos. Parece increíble pensar que todo comenzó porque H nos presentó y empezamos a hablar. Desde aquellos mensajes de febrero, jamás imaginé que llegarías a convertirte en una de las personas más importantes de mi vida.</p>
+
+        <p>Algo que siempre me llamó la atención de ti fue que eras diferente. Mientras muchas personas parecían distantes, tú siempre estabas ahí, respondiendo, interesándote y haciéndome sentir importante. Poco a poco nuestras conversaciones se volvieron parte de mis días, hasta llegar a aquel 27 de marzo, nuestra primera cita, un día que nunca voy a olvidar.</p>
+
+        <p>Uno de mis recuerdos favoritos sigue siendo ese primer piquito que nos dimos. Puede parecer algo sencillo, pero para mí fue un momento muy especial porque marcó el inicio de tantos recuerdos hermosos que hemos construido juntos.</p>
+
+        <p><em>Flaquita</em>, admiro muchísimo la persona que eres. Tu bondad, tu inteligencia y la manera en que siempre buscas hacer las cosas bien son cualidades que me enamoran cada día más. Gracias por entenderme cuando nadie más lo hace, por apoyarme incluso cuando las cosas no son fáciles y por estar a mi lado en cada momento importante.</p>
+
+        <p>No todo ha sido perfecto, y justamente eso hace que valore aún más nuestra relación. Hemos tenido dificultades, como los celos y algunos desacuerdos, pero siempre hemos encontrado la manera de seguir adelante. Gracias a ti he aprendido a mejorar como persona, a reflexionar sobre mis errores y a crecer.</p>
+
+        <p><em>Apestosa</em>, gracias por cada momento que me has regalado. Gracias por abrirme las puertas de tu casa, por escucharme cuando estoy triste, por acompañarme en los días buenos y en los malos, y por darme un amor tan sincero. Desde que llegaste a mi vida, mis días son más alegres y mi mundo es mucho mejor.</p>
+
+        <p>También quiero agradecerte por cada detalle y cada regalo que me has dado. Más allá de lo material, cada uno representa tu cariño, tu tiempo y el amor que pones en las cosas que haces por mí. Por eso los valoro tanto.</p>
+
+        <p>Y aunque llevamos un año juntos, siento que esto es apenas el comienzo. Desde aquel 3 de julio de 2025, cuando nos hicimos novios, hemos escrito una historia llena de recuerdos, aprendizajes, risas y momentos inolvidables. Espero que sigamos construyendo muchos más.</p>
+
+        <p>Gracias por ser tú. Gracias por elegir quedarte. Gracias por todo el amor que me das cada día.</p>
+
+        <p>Te amo muchísimo y siempre voy a llevar en mi corazón cada momento que hemos compartido juntos.</p>
+      </div>
+      <p class="letter-sig">Con todo mi amor. ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     GALLERY — SCRAPBOOK
+════════════════════════════════════════ -->
+<section id="gallery" class="section">
+  <div class="gallery-header reveal">
+    <span class="eyebrow">Nuestros momentos</span>
+    <h2 class="display-title">Recuerdos que atesoro</h2>
+    <span class="gold-rule"></span>
+    <p class="subtitle" style="max-width:480px;margin:0 auto;">Gracias por cada aventura, por cada risa,<br>por cada recuerdo que construimos juntos.</p>
+  </div>
+
+  <div class="scrapbook">
+    <!-- Fila 1 -->
+    <div class="polaroid reveal" style="transition-delay:0s">
+      <div class="tape"></div>
+      <img src="fotos/foto6.jpeg" alt="">
+      <span class="polaroid-caption">Aventuras juntos</span>
+    </div>
+
+    <div class="polaroid tall reveal" style="transition-delay:0.1s">
+      <div class="tape"></div>
+      <img src="fotos/foto7.jpeg" alt="">
+      <span class="polaroid-caption">Cerca de ti</span>
+    </div>
+
+    <!-- Hospital -->
+    <div class="polaroid reveal" style="transition-delay:0.12s">
+      <div class="tape"></div>
+      <img src="fotos/foto5.jpeg" alt="">
+      <span class="polaroid-caption">Gracias por acompañarme cuando pensé que había perdido todo</span>
+    </div>
+
+    <div class="scrapbook-text reveal" style="transition-delay:0.15s">
+      <p class="scrapbook-quote">"Gracias por cada risa que no pude contener."</p>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="polaroid wide reveal" style="transition-delay:0.2s">
+      <div class="tape"></div>
+      <img src="fotos/foto10.jpeg" alt="">
+      <span class="polaroid-caption">Así de felices</span>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.25s">
+      <div class="tape"></div>
+      <img src="fotos/foto15.jpeg" alt="">
+      <span class="polaroid-caption">Mi favorita</span>
+    </div>
+
+    <!-- Fila 3 -->
+    <div class="scrapbook-text reveal" style="transition-delay:0.3s">
+      <p class="scrapbook-quote">"Gracias por cada aventura, grande o pequeña."</p>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.35s">
+      <div class="tape"></div>
+      <img src="fotos/foto2.jpeg" alt="">
+      <span class="polaroid-caption">Un día especial</span>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.4s">
+      <div class="tape"></div>
+      <img src="fotos/foto3.jpeg" alt="">
+      <span class="polaroid-caption">Contigo siempre</span>
+    </div>
+
+    <!-- Fila 4 -->
+    <div class="polaroid reveal" style="transition-delay:0.2s">
+      <div class="tape"></div>
+      <img src="fotos/foto4.jpeg" alt="">
+      <span class="polaroid-caption">Momentos únicos</span>
+    </div>
+
+    <div class="polaroid tall reveal" style="transition-delay:0.25s">
+      <div class="tape"></div>
+      <img src="fotos/foto8.jpeg" alt="">
+      <span class="polaroid-caption">Así te veo yo</span>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.3s">
+      <div class="tape"></div>
+      <img src="fotos/foto9.jpeg" alt="">
+      <span class="polaroid-caption">Tú y yo</span>
+    </div>
+
+    <!-- Fila 5 -->
+    <div class="polaroid wide reveal" style="transition-delay:0.15s">
+      <div class="tape"></div>
+      <img src="fotos/foto12.jpeg" alt="">
+      <span class="polaroid-caption">Siempre juntos</span>
+    </div>
+
+    <div class="scrapbook-text reveal" style="transition-delay:0.2s">
+      <p class="scrapbook-quote">"Cada recuerdo contigo es un tesoro que guardo para siempre."</p>
+    </div>
+
+    <!-- Fila 6 -->
+    <div class="polaroid reveal" style="transition-delay:0.1s">
+      <div class="tape"></div>
+      <img src="fotos/foto11.jpeg" alt="">
+      <span class="polaroid-caption">Un instante</span>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.15s">
+      <div class="tape"></div>
+      <img src="fotos/foto13.jpeg" alt="">
+      <span class="polaroid-caption">Nuestra historia</span>
+    </div>
+
+    <div class="polaroid reveal" style="transition-delay:0.2s">
+      <div class="tape"></div>
+      <img src="fotos/foto14.jpeg" alt="">
+      <span class="polaroid-caption">Para siempre</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     VIDEO — EL MOMENTO
+════════════════════════════════════════ -->
+<section id="video-section" class="section">
+  <div class="video-inner">
+    <div class="video-header reveal">
+      <span class="eyebrow">El momento</span>
+      <h2 class="display-title">Cuando te pedí que fueras mía</h2>
+      <span class="gold-rule"></span>
+      <p class="subtitle" style="max-width:480px;margin:0 auto;">
+        3 de julio de 2025 — un momento que guardo para siempre.
+      </p>
+    </div>
+    <div class="video-wrap reveal">
+      <video controls playsinline preload="metadata" poster="fotos/foto2.jpeg">
+        <source src="video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="video-caption reveal">
+      "Este fue el momento en que supe que quería estar contigo para siempre."
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     GIFTS
+════════════════════════════════════════ -->
+<section id="gifts" class="section">
+  <div class="gifts-inner">
+    <div class="gifts-header reveal">
+      <span class="eyebrow">Tus detalles</span>
+      <h2 class="display-title">Gracias por estos regalos</h2>
+      <span class="gold-rule"></span>
+      <p class="subtitle" style="max-width:520px;margin:0 auto;">
+        No son solo objetos — cada uno guarda tu tiempo, tu cariño<br>y el amor que pones en todo lo que haces por mí.
+      </p>
+    </div>
+
+    <div class="gifts-mosaic">
+      <div class="gift-block reveal">
+        <img src="fotos/regalos/coleccion.jpeg" alt="Mi colección"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\'><span>coleccion.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">Mi colección entera</p></div>
+      </div>
+      <div class="gift-block reveal" style="transition-delay:0.1s">
+        <img src="fotos/regalos/cumple.jpeg" alt="Cumpleaños"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\'><span>cumple.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">Decoración de cumpleaños</p></div>
+      </div>
+      <div class="gift-block reveal" style="transition-delay:0.2s">
+        <img src="fotos/regalos/hotwheels.jpeg" alt="Hot Wheels"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\'><span>hotwheels.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">Ramo de Hot Wheels</p></div>
+      </div>
+      <div class="gift-block reveal" style="transition-delay:0.1s">
+        <img src="fotos/regalos/spiderman.jpeg" alt="Spider-Man"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\'><span>spiderman.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">Caja Spider-Man</p></div>
+      </div>
+      <div class="gift-block reveal" style="transition-delay:0.2s">
+        <img src="fotos/regalos/lego.jpeg" alt="LEGO Porsche"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\'><span>lego.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">LEGO Porsche GT3</p></div>
+      </div>
+      <div class="gift-block reveal" style="transition-delay:0.3s;grid-column:1/-1;">
+        <img src="fotos/regalos/coleccion2.jpeg" alt="Peluche y más"
+          onerror="this.parentElement.innerHTML='<div class=\'gift-ph\' style=\'min-height:240px\'><span>coleccion2.jpeg</span></div>'">
+        <div class="gift-overlay"><p class="gift-name">Peluche gato · Deadpool Funko Pop · LEGO Batman</p></div>
+      </div>
+    </div>
+
+    <p class="gifts-msg reveal">
+      Cada regalo tuyo lleva tiempo, detalle y amor.<br>
+      Gracias por pensar siempre en mí, <em>Monkey</em>.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TIMELINE
+════════════════════════════════════════ -->
+<section id="timeline" class="section">
+  <div class="tl-header reveal">
+    <span class="eyebrow">Nuestra historia</span>
+    <h2 class="display-title">Cómo llegamos aquí</h2>
+    <span class="gold-rule"></span>
+  </div>
+
+  <div class="tl-track">
+    <div class="tl-item reveal" style="transition-delay:0s">
+      <div class="tl-dot"></div>
+      <p class="tl-date">Febrero 2025</p>
+      <p class="tl-title">El principio de todo</p>
+      <p class="tl-desc">H nos presentó y empezamos a hablar. Lo que comenzó como una conversación se convirtió en algo mucho más grande.</p>
+    </div>
+
+    <div class="tl-item reveal" style="transition-delay:0.15s">
+      <div class="tl-dot"></div>
+      <p class="tl-date">27 de Marzo, 2025</p>
+      <p class="tl-title">Nuestra primera cita</p>
+      <p class="tl-desc">Un día que nunca voy a olvidar. El inicio de tantos recuerdos hermosos — y de ese primer piquito que marcó el comienzo de nuestra historia.</p>
+    </div>
+
+    <div class="tl-item reveal" style="transition-delay:0.3s">
+      <div class="tl-dot"></div>
+      <p class="tl-date">3 de Julio, 2025</p>
+      <p class="tl-title">Le pedí que fuera mi novia</p>
+      <p class="tl-desc">El día que hicimos oficial lo que ya sentíamos. Desde ese momento, empezamos a escribir juntos la historia más bonita que he vivido.</p>
+    </div>
+
+    <div class="tl-item reveal" style="transition-delay:0.45s">
+      <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold);"></div>
+      <p class="tl-date">3 de Julio, 2026</p>
+      <p class="tl-title">Un año juntos ♡</p>
+      <p class="tl-desc">Un año de aventuras, aprendizajes, risas y amor genuino. Y que sigan muchos más, <em>Flaquita</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FINAL
+════════════════════════════════════════ -->
+<section id="final" class="section">
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="final-inner">
+    <span class="final-icon reveal">♡</span>
+
+    <h2 class="final-title reveal">
+      Gracias por ser tú.<br>
+      Gracias por elegir quedarte.
+    </h2>
+
+    <p class="final-body reveal">
+      Desde que llegaste a mi vida, mis días son más alegres<br>
+      y mi mundo es mucho mejor.<br>
+      Te amo muchísimo, <em>Apestosa</em>.
+    </p>
+
+    <div class="final-dates reveal">
+      <div class="final-date-item">
+        <span class="final-date-num" id="final-days">—</span>
+        <span class="final-date-lbl">días juntos</span>
+      </div>
+      <div class="final-date-item">
+        <span class="final-date-num">27</span>
+        <span class="final-date-lbl">marzo · primera cita</span>
+      </div>
+      <div class="final-date-item">
+        <span class="final-date-num">3</span>
+        <span class="final-date-lbl">julio · nuestro aniversario</span>
+      </div>
+    </div>
+
+    <p class="final-sig reveal">Con todo mi amor. ♡</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script>
+// ── Counter ──
+(function() {
+  const start = new Date('2025-07-03T00:00:00');
+  function update() {
+    const d = Math.floor((Date.now() - start) / 86400000);
+    const s = d.toLocaleString('es-MX');
+    const el1 = document.getElementById('days-num');
+    const el2 = document.getElementById('final-days');
+    if (el1) el1.textContent = s;
+    if (el2) el2.textContent = s;
+  }
+  update();
+  setInterval(update, 60000);
+})();
+
+// ── Intersection Observer ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const delay = parseFloat(e.target.style.transitionDelay || '0') * 1000;
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => io.observe(el));
+
+// ── Floating Petals ──
+(function() {
+  const canvas = document.getElementById('petals-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, petals = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#F2D4D7','#E8C8D4','#EDE8F5','#F5EFE6','#E8C89A'];
+
+  function Petal() {
+    this.reset = function() {
+      this.x = Math.random() * W;
+      this.y = -20;
+      this.r = 3 + Math.random() * 5;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = 0.4 + Math.random() * 0.6;
+      this.angle = Math.random() * Math.PI * 2;
+      this.va = (Math.random() - 0.5) * 0.02;
+      this.alpha = 0.3 + Math.random() * 0.4;
+    };
+    this.reset();
+  }
+
+  for (let i = 0; i < 35; i++) {
+    const p = new Petal();
+    p.y = Math.random() * H; // start scattered
+    petals.push(p);
+  }
+
+  function drawHeart(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y + r * 0.3);
+    ctx.bezierCurveTo(x, y, x - r, y, x - r, y + r * 0.4);
+    ctx.bezierCurveTo(x - r, y + r * 0.8, x, y + r * 1.2, x, y + r * 1.4);
+    ctx.bezierCurveTo(x, y + r * 1.2, x + r, y + r * 0.8, x + r, y + r * 0.4);
+    ctx.bezierCurveTo(x + r, y, x, y, x, y + r * 0.3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach(p => {
+      drawHeart(ctx, p.x, p.y, p.r, p.color, p.alpha);
+      p.x += p.vx + Math.sin(p.angle) * 0.3;
+      p.y += p.vy;
+      p.angle += p.va;
+      if (p.y > H + 20) p.reset();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ── Hearts Final Section ──
+(function() {
+  const canvas = document.getElementById('hearts-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, hearts = [];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function Heart() {
+    this.reset = function() {
+      this.x = Math.random() * W;
+      this.y = H + 20;
+      this.r = 4 + Math.random() * 8;
+      this.vx = (Math.random() - 0.5) * 1;
+      this.vy = -(0.6 + Math.random() * 1.2);
+      this.alpha = 0.2 + Math.random() * 0.5;
+      this.color = Math.random() > 0.5 ? '#E8B4BB' : '#C9956A';
+    };
+    this.reset();
+  }
+
+  for (let i = 0; i < 25; i++) {
+    const h = new Heart();
+    h.y = Math.random() * H;
+    hearts.push(h);
+  }
+
+  function drawHeart(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y + r * 0.3);
+    ctx.bezierCurveTo(x, y, x - r, y, x - r, y + r * 0.4);
+    ctx.bezierCurveTo(x - r, y + r * 0.8, x, y + r * 1.2, x, y + r * 1.4);
+    ctx.bezierCurveTo(x, y + r * 1.2, x + r, y + r * 0.8, x + r, y + r * 0.4);
+    ctx.bezierCurveTo(x + r, y, x, y, x, y + r * 0.3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    hearts.forEach(h => {
+      drawHeart(ctx, h.x, h.y, h.r, h.color, h.alpha);
+      h.x += h.vx;
+      h.y += h.vy;
+      if (h.y < -20) h.reset();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+
+</body>
+</html>
